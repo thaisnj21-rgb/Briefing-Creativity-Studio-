@@ -9,6 +9,8 @@ const esc = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":
 const multi = f=>f.ty==="chips"||f.ty==="checks";
 const filled = x=>Array.isArray(x)?x.length>0:!!x;
 const form = $("form");
+const ss=(()=>{try{return window.sessionStorage}catch(e){return null}})();
+try{localStorage.removeItem(C.draft)}catch(e){}
 
 form.innerHTML = S.map((s,i)=>`<section class="step"><div class="st"><span>${i+1}</span><h2>${s.t}</h2></div>`+
  s.f.map(f=>{
@@ -48,7 +50,7 @@ function progress(){
   const v=read(); let n=0;
   S.forEach(s=>{ if(s.f.some(f=>filled(v[f.k]))) n++; });
   $("pTxt").textContent=`${n} de ${S.length} etapas`; $("pBar").style.width=(n/S.length*100)+"%";
-  try{localStorage.setItem(C.draft,JSON.stringify(v))}catch(e){}
+  try{ss&&ss.setItem(C.draft,JSON.stringify(v))}catch(e){}
 }
 form.addEventListener("click",e=>{
   const b=e.target.closest(".chips button"); if(!b) return;
@@ -72,7 +74,7 @@ if(fileF){
 }
 form.addEventListener("input",e=>{ e.target.closest(".f")?.classList.remove("bad"); progress(); });
 form.addEventListener("change",progress);
-try{const d=JSON.parse(localStorage.getItem(C.draft)||"null"); if(d) fill(d);}catch(e){}
+try{const d=JSON.parse((ss&&ss.getItem(C.draft))||"null"); if(d) fill(d);}catch(e){}
 progress();
 
 /* mesmo formato que o painel do Claude lê em "Importar briefing" */
@@ -97,6 +99,16 @@ form.addEventListener("submit",e=>{
   form.hidden=true; $("intro").hidden=true; $("done").hidden=false; document.querySelector(".bar").hidden=true; scrollTo({top:0});
   $("cp").addEventListener("click",async()=>{ try{await navigator.clipboard.writeText(txt); $("cp").textContent="Copiado!";}catch(e){ $("cp").textContent="Não foi possível copiar"; } });
   $("back").hidden=false;
+  try{ss&&ss.removeItem(C.draft)}catch(e){}
 });
+function clearAll(){
+  form.reset(); setUp&&fileF&&setUp(null);
+  form.querySelectorAll(".chips [aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));
+  form.querySelectorAll(".bad").forEach(el=>el.classList.remove("bad"));
+  try{ss&&ss.removeItem(C.draft)}catch(e){}
+  progress(); try{ss&&ss.removeItem(C.draft)}catch(e){}
+}
+/* ao voltar para a página pelo botão "voltar" do navegador, começa limpo */
+addEventListener("pageshow",e=>{ if(e.persisted){ clearAll(); form.hidden=false; $("intro").hidden=false; $("done").hidden=true; document.querySelector(".bar").hidden=false; $("back").hidden=true; } });
 $("back").addEventListener("click",()=>{ form.hidden=false; $("intro").hidden=false; $("done").hidden=true; document.querySelector(".bar").hidden=false; $("back").hidden=true; scrollTo({top:0}); });
 })();
