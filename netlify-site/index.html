@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#A15136">
+<title>Briefing de Identidade Visual | Creativity Studio</title>
+<meta name="description" content="Conte sua história e vamos criar uma marca com algo a dizer. Preencha em poucos minutos, sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creativity – Studio de Designers">
+<meta property="og:title" content="Briefing de Identidade Visual | Creativity Studio">
+<meta property="og:description" content="Conte sua história e vamos criar uma marca com algo a dizer. Preencha em poucos minutos, sem cadastro.">
+<meta property="og:url" content="https://briefing-creativity.netlify.app/">
+<meta property="og:image" content="https://briefing-creativity.netlify.app/assets/preview-identidade.jpg">
+<meta property="og:image:secure_url" content="https://briefing-creativity.netlify.app/assets/preview-identidade.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Briefing de Identidade Visual | Creativity Studio">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://briefing-creativity.netlify.app/assets/preview-identidade.jpg">
+<link rel="icon" href="assets/logo-principal-terracota.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <img src="assets/logo-principal-terracota.png" alt="Creativity – Studio de Designers" width="520" height="369">
+  <h1>Briefing de Identidade Visual</h1>
+  <p>Olá! Seja bem-vindo(a)! Este formulário tem como objetivo conhecer seu negócio, sua personalidade e suas preferências para desenvolvermos uma identidade visual estratégica e exclusiva.</p>
+</header>
+<div class="bar"><div><span id="pTxt">0 etapas</span><i><b id="pBar"></b></i></div></div>
+<main>
+  <div class="intro" id="intro">
+    <p>Responda com atenção, mas não se preocupe em utilizar termos técnicos. Queremos conhecer sua empresa com suas próprias palavras!</p>
+    <p><strong>Importante:</strong> caso não saiba responder alguma pergunta, escreva “Preciso de orientação”. Não deixe campos sem resposta.</p>
+  </div>
+  <form id="form" novalidate></form>
+  <div id="done" class="done" hidden>
+    <div class="dot"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#EDE6D0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21l7 7 15-16"/></svg></div>
+    <h2>Obrigada pela participação!</h2>
+    <p id="dP"></p>
+    <div class="row" id="dBtns"></div>
+    <p class="note" id="dNote"></p>
+    <p style="margin-top:18px"><button class="btn ghost sm" type="button" id="back" hidden>Revisar respostas</button></p>
+    <p class="closing">Suas respostas serão fundamentais para entendermos a essência do seu negócio e desenvolvermos uma identidade visual que represente sua história, seus valores e seus objetivos. Lembre-se: sua marca vai muito além de um logotipo. Ela representa a personalidade e a percepção do seu negócio.</p>
+  </div>
+</main>
+<footer>
+  <img src="assets/logo-secundario-offwhite.png" alt="Creativity – Studio de Designers" width="520" height="161">
+  <p>Transformando ideias em marcas com identidade. · @_creativitystudioo</p>
+</footer>
+<script>
+window.BRIEF = {header:'BRIEFING – CREATIVITY', draft:'cr_brief_draft', S:[
+ {t:"Sobre você e sua empresa", f:[
+  {q:1,k:"nome",l:"Nome completo",ty:"text",req:1},
+  {q:2,k:"marca",l:"Nome da marca",ty:"text",req:1,h:"Como deseja que o nome apareça na identidade visual?"},
+  {q:3,k:"instagram",l:"Instagram da empresa",ty:"text",req:1,ph:"@suaempresa"},
+  {k:"whatsapp",l:"WhatsApp da empresa",ty:"tel",req:1,ph:"(75) 9 0000-0000"},
+  {q:4,k:"segmento",l:"Qual é o segmento do seu negócio?",ty:"text",req:1,h:"Exemplo: confeitaria, estética, moda, alimentação, saúde, acessórios etc."},
+  {q:5,k:"produtos",l:"O que sua empresa vende ou oferece?",ty:"area",req:1,h:"Descreva brevemente seus produtos ou serviços."},
+  {q:6,k:"historia",l:"Como surgiu sua empresa e há quanto tempo existe?",ty:"area",req:1,h:"Conte resumidamente sua história."}]},
+ {t:"Essência da marca", f:[
+  {q:7,k:"diferencial",l:"O que diferencia sua empresa das demais?",ty:"area",req:1,h:"O que você oferece de especial aos seus clientes? Exemplo: qualidade, atendimento personalizado, exclusividade, preço, produtos artesanais."},
+  {q:8,k:"percepcao",l:"Como você deseja que sua marca seja percebida pelo público?",ty:"chips",max:3,req:1,h:"Escolha até 3 características.",o:["Elegante e sofisticada","Moderna e criativa","Delicada e acolhedora","Luxuosa e exclusiva","Divertida e descontraída","Clássica e tradicional","Minimalista e discreta","Forte e marcante","Artesanal e afetiva","Profissional e confiável"]},
+  {q:9,k:"publico",l:"Quem é seu público-alvo?",ty:"area",req:1,h:"Descreva para quem você vende ou deseja vender. Exemplo: mulheres de 20 a 40 anos que procuram produtos personalizados e sofisticados."},
+  {q:10,k:"transmitir",l:"O que você deseja transmitir aos seus clientes?",ty:"area",req:1,h:"Exemplo: confiança, qualidade, carinho, exclusividade, profissionalismo ou sofisticação."}]},
+ {t:"Direção visual", f:[
+  {q:11,k:"cores",l:"Quais cores você gostaria de utilizar na sua marca?",ty:"area",req:1,h:"Pode informar nomes ou códigos das cores, caso conheça."},
+  {k:"paleta",l:"PDF da paleta de cores",ty:"file",accept:"application/pdf,.pdf",ok:/\.pdf$/i,bad:"Escolha um arquivo em PDF.",h:"Se já decidimos a paleta juntas no WhatsApp, escolha o PDF aqui e anexe na conversa depois de enviar."},
+  {q:12,k:"evitar",l:"Existe alguma cor que você não gostaria de utilizar?",ty:"area",req:1,h:"Explique brevemente o motivo."},
+  {q:13,k:"estilo",l:"Qual estilo visual mais combina com sua marca?",ty:"chips",max:2,req:1,h:"Escolha até 2 opções.",o:["Minimalista","Elegante","Sofisticado","Moderno","Clássico","Orgânico e natural","Romântico e delicado","Divertido e descontraído","Artesanal","Luxuoso"]},
+  {q:14,k:"simbolo",l:"Você imagina algum símbolo ou elemento para representar sua marca?",ty:"radio",req:1,h:"Exemplo: flor, folha, utensílio, fruta, iniciais, desenho relacionado ao segmento ou símbolo abstrato.",o:["Sim, tenho uma ideia","Prefiro um símbolo criado livremente pelo designer","Gostaria de receber sugestões"]},
+  {k:"simbolo_ideia",l:"Descreva sua ideia, caso tenha",ty:"area"},
+  {q:15,k:"nao_quer",l:"Existe algo que você NÃO gostaria de ver na sua identidade visual?",ty:"area",req:1,h:"Exemplo: determinadas cores, desenhos, símbolos, letras ou estilos."}]},
+ {t:"Referências e inspirações", f:[
+  {q:16,k:"refs",l:"Existem marcas ou identidades visuais que você admira?",ty:"area",req:1,h:"Envie links do Pinterest ou perfis do Instagram. Imagens e prints podem ser enviados no WhatsApp."},
+  {k:"refs_gosta",l:"O que mais gosta nessas referências?",ty:"area",h:"Cores, letras, símbolos, estilo ou composição. Atenção: as referências servem para entender suas preferências, não para copiar outras marcas."}]},
+ {t:"Aplicações da marca", f:[
+  {q:17,k:"aplicacoes",l:"Onde você pretende utilizar sua identidade visual?",ty:"checks",req:1,h:"Marque as opções desejadas.",o:["Instagram e redes sociais","WhatsApp Business","Embalagens e etiquetas","Sacolas e caixas","Cartões de visita","Uniformes","Fachada e letreiros","Papelaria personalizada","Site ou loja virtual"]},
+  {k:"aplicacoes_outros",l:"Outros lugares",ty:"text"},
+  {q:18,k:"identidade",l:"Sua empresa já possui uma identidade visual?",ty:"radio",req:1,o:["Não, estou começando do zero","Sim, quero renovar minha marca","Sim, quero manter alguns elementos existentes"]},
+  {k:"manter",l:"Se deseja manter algo, explique",ty:"area"}]},
+ {t:"Objetivos", f:[
+  {q:19,k:"objetivo",l:"Qual é o principal objetivo ao investir em uma nova identidade visual?",ty:"checks",req:1,o:["Ter uma marca mais profissional","Atrair novos clientes","Transmitir confiança e credibilidade","Diferenciar minha empresa da concorrência","Valorizar meus produtos e serviços","Alcançar um público mais exigente","Fortalecer o reconhecimento da marca"]},
+  {k:"objetivo_outros",l:"Outro objetivo",ty:"text"},
+  {q:20,k:"futuro",l:"Como você imagina sua empresa daqui a alguns anos?",ty:"area",req:1,h:"Conte brevemente seus planos e sonhos para o negócio."}]},
+ {t:"Finalização", f:[
+  {q:21,k:"extra",l:"Existe alguma informação importante sobre sua empresa que ainda não perguntamos?",ty:"area",h:"Utilize este espaço para compartilhar alguma ideia, expectativa ou detalhe que considere relevante."},
+  {q:22,k:"revisou",l:"Você revisou suas respostas?",ty:"radio",req:1,o:["Sim, revisei todas as respostas","Preciso de orientação em algumas perguntas"]}]}
+]};
+</script>
+<script src="assets/form.js"></script>
+</body>
+</html>

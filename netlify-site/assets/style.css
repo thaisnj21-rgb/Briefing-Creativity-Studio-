@@ -1,0 +1,78 @@
+@font-face{font-family:"Montserrat";src:url("Montserrat-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("Montserrat-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;
+--terracota:#A54F35;--oliva:#79804F;--offwhite:#EDE6D0;--nude:#BF936F;
+--bg:light-dark(#EDE6D0,#1E1612);--card:light-dark(#F6F1E4,#2A1F19);--ink:light-dark(#1F1A17,#EDE6D0);
+--muted:light-dark(#5E5249,#C9BBA6);--line:light-dark(#CDB79E,#5A4436);--accent:light-dark(#A54F35,#D98A6C)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Montserrat",system-ui,sans-serif;overflow-x:clip;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.hero{background:#A15136;color:#EDE6D0;padding:max(clamp(28px,5vw,56px),env(safe-area-inset-top)) max(5vw,16px) clamp(30px,5vw,52px);text-align:center}
+.hero img{width:min(220px,52vw);height:auto;display:block;margin:0 auto 18px}
+.hero h1{font-size:clamp(28px,5vw,40px)}
+.hero p{max-width:540px;margin:12px auto 0;font-size:16px;opacity:.92}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar div{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.bar i{flex:1;height:6px;background:var(--line);position:relative}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .3s}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,44px) 16px 64px}
+section.step{margin-bottom:40px}
+.st{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.st span{width:34px;height:34px;border-radius:50%;background:var(--nude);color:#1F1A17;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.st h2{font-size:24px;color:var(--accent)}
+.f{margin:0 0 22px}
+.l{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.l em{color:var(--accent);font-style:normal}
+.qn{color:var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:16px "Montserrat",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible,.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.bad input,.bad textarea{border-color:var(--accent)}
+.err{color:var(--accent);font-size:13px;margin-top:6px;display:none}.bad .err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px "Montserrat",sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:10px 16px;min-height:44px;cursor:pointer;border-radius:0}
+.chips button[aria-pressed=true]{background:var(--terracota);border-color:var(--terracota);color:#EDE6D0}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);padding:12px 14px;min-height:48px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--terracota);margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px "Montserrat",sans-serif;background:var(--terracota);color:#EDE6D0;border:0;border-radius:0;padding:14px 26px;min-height:52px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{font-size:14px;padding:10px 16px;min-height:44px}
+.up{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border:1.5px dashed var(--line);padding:12px 14px}
+.up span{font-size:14px;color:var(--muted);overflow-wrap:anywhere;flex:1 1 160px}
+.up .x{font:600 13px "Montserrat",sans-serif;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.send{border-top:1.5px solid var(--line);padding-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.send p{margin:0;font-size:14px;color:var(--muted);flex:1 1 260px}
+.intro{background:var(--card);border:1.5px solid var(--line);padding:18px 20px;margin-bottom:36px;font-size:15px}
+.intro p{margin:0}.intro p+p{margin-top:10px}
+.done{text-align:center;padding:24px 0}
+.done .dot{width:88px;height:88px;border-radius:50%;background:var(--oliva);margin:0 auto 20px;display:grid;place-items:center}
+.done h2{font-size:32px;color:var(--accent);margin-bottom:12px}
+.done p{max-width:520px;margin:0 auto 22px}
+.done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+.closing{max-width:520px;margin:22px auto 0;font-size:15px;color:var(--muted)}
+footer{background:#E8DFC6;color:#1F1A17;text-align:center;padding:28px 16px max(32px,env(safe-area-inset-bottom))}
+footer img{width:min(230px,60vw);height:auto;display:block;margin:0 auto 6px}
+footer p{margin:0;font-size:13px}
+[hidden]{display:none!important}
+button,a,label.opt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:600px){
+ .hero{padding:max(24px,env(safe-area-inset-top)) 18px 26px}
+ .hero img{width:150px;margin-bottom:12px}
+ .hero h1{font-size:26px}.hero p{font-size:15px;margin-top:8px}
+ main{padding:24px 16px 48px}
+ section.step{margin-bottom:32px}
+ .st h2{font-size:22px}
+ .send{flex-direction:column;align-items:stretch}.send p{flex:none}.send .btn{width:100%}
+ .done .row{flex-direction:column}.done .btn{width:100%}
+ .done h2{font-size:26px}
+ .up{flex-direction:column;align-items:stretch;text-align:center}.up span{flex:none}.up .btn{width:100%}
+ footer img{width:170px}
+}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}}
