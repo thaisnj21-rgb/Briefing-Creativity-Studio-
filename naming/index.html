@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#A15136">
+<title>Briefing de Naming · Creativity</title>
+<meta property="og:title" content="Briefing de Naming · Creativity">
+<meta property="og:description" content="Creativity – Studio de Designers">
+<meta property="og:image" content="../briefing/assets/logo-principal-terracota.png">
+<link rel="icon" href="../briefing/assets/logo-principal-terracota.png">
+<link rel="stylesheet" href="../briefing/assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <img src="../briefing/assets/logo-principal-terracota.png" alt="Creativity – Studio de Designers" width="520" height="369">
+  <h1>Briefing de Naming</h1>
+  <p>Olá! Seja bem-vindo(a)! Este formulário tem como objetivo conhecer seu negócio, sua essência e o estilo de nome que você imagina, para criarmos um nome estratégico, memorável e com significado.</p>
+</header>
+<div class="bar"><div><span id="pTxt">0 etapas</span><i><b id="pBar"></b></i></div></div>
+<main>
+  <div class="intro" id="intro">
+    <p>Responda com calma e com suas próprias palavras. Não precisa usar termos técnicos: quanto mais você contar sobre o seu negócio, mais certeiro será o nome.</p>
+    <p><strong>Importante:</strong> caso não saiba responder alguma pergunta, escreva “Preciso de orientação”. Não deixe campos sem resposta.</p>
+  </div>
+  <form id="form" novalidate></form>
+  <div id="done" class="done" hidden>
+    <div class="dot"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#EDE6D0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21l7 7 15-16"/></svg></div>
+    <h2>Obrigada pela participação!</h2>
+    <p id="dP"></p>
+    <div class="row" id="dBtns"></div>
+    <p class="note" id="dNote"></p>
+    <p style="margin-top:18px"><button class="btn ghost sm" type="button" id="back" hidden>Revisar respostas</button></p>
+    <p class="closing">Suas respostas são a base do nosso estudo de naming. A partir delas, pesquiso, crio e apresento opções de nomes com significado, pensadas para a sua marca crescer com você. Um bom nome é o primeiro passo de uma marca forte.</p>
+  </div>
+</main>
+<footer>
+  <img src="../briefing/assets/logo-secundario-offwhite.png" alt="Creativity – Studio de Designers" width="520" height="161">
+  <p>Transformando ideias em marcas com identidade. · @_creativitystudioo</p>
+</footer>
+<script>
+window.BRIEF = {header:'BRIEFING DE NAMING – CREATIVITY', draft:'cr_naming_draft', S:[
+ {t:"Seus contatos", f:[
+  {q:1,k:"nome",l:"Seu nome completo",ty:"text",req:1},
+  {q:2,k:"whatsapp",l:"WhatsApp",ty:"tel",req:1,ph:"(75) 9 0000-0000"},
+  {k:"instagram",l:"Instagram (se já tiver)",ty:"text",ph:"@seunegocio"}]},
+ {t:"O negócio", f:[
+  {q:3,k:"cliente",l:"Nome da cliente ou do negócio",ty:"text",req:1,h:"Como você quer que o estudo seja identificado. Se o negócio ainda não tem nome, escreva o seu nome."},
+  {q:4,k:"segmento",l:"Segmento",ty:"text",req:1,ph:"Ex.: confeitaria artesanal, moda plus size"},
+  {q:5,k:"produtos",l:"Produtos ou serviços",ty:"area",req:1,h:"O que você vende ou oferece."},
+  {q:6,k:"carro",l:"Carro-chefe",ty:"text",req:1,h:"O produto mais procurado ou o que você mais ama fazer."},
+  {q:7,k:"diferencial",l:"Diferencial",ty:"area",req:1,h:"O que faz o seu negócio ser diferente dos outros."},
+  {q:8,k:"cidade",l:"Cidade",ty:"text",req:1},
+  {q:9,k:"lembrado",l:"Como quer ser lembrado",ty:"area",req:1,h:"Ex.: “a doceria que deixa toda festa mais bonita”."}]},
+ {t:"Público e personalidade", f:[
+  {q:10,k:"publico",l:"Público",ty:"text",req:1,h:"Para quem você vende. Ex.: mulheres de 25 a 45 anos que presenteiam e celebram."},
+  {q:11,k:"personalidade",l:"Personalidade da marca",ty:"chips",max:12,req:1,h:"Escolha as que combinam com a sua marca.",o:["Delicada","Sofisticada","Afetiva","Divertida","Artesanal","Moderna","Minimalista","Luxuosa","Acolhedora","Ousada","Natural","Clássica"]}]},
+ {t:"O nome", f:[
+  {q:12,k:"estilos",l:"Estilos de nome",ty:"chips",max:6,req:1,h:"Inventado: palavra nova, criada só para você. Internacional: palavra real de outro idioma. Evocativo: lembra uma sensação ou imagem. Descritivo: diz o que você faz. Afetivo: usa um nome próprio. Junção: une duas palavras.",o:["Inventado","Internacional","Evocativo","Descritivo","Afetivo / nome próprio","Junção de palavras"]},
+  {q:13,k:"idiomas",l:"Idiomas",ty:"chips",max:8,req:1,h:"Nomes em outros idiomas vêm com grafia correta, pronúncia e tradução.",o:["Português","Francês","Italiano","Inglês","Espanhol","Latim","Tupi-guarani","Grego"]},
+  {q:14,k:"palavras",l:"Palavras, sensações ou referências que você ama",ty:"area",req:1,h:"Ex.: afeto, luz, memória de infância, delicadeza."},
+  {q:15,k:"evitar",l:"O que evitar",ty:"area",req:1,h:"Palavras, sons ou nomes de concorrentes que você não quer."},
+  {q:16,k:"pessoal",l:"Nome pessoal para combinar (opcional)",ty:"text",ph:"Ex.: Mari, Josy, Dona Bia",h:"Se quiser seu nome ou apelido na marca, como em Mari Pâtisserie ou Ateliê da Josy."},
+  {k:"formas",l:"Como combinar o nome pessoal",ty:"chips",max:5,h:"Só se você preencheu o nome pessoal.",o:["Nome + palavra","Palavra + da/do + nome","Fusão em uma palavra","Apelido ou diminutivo","Assinatura (by, chez, di)"]}]},
+ {t:"Finalização", f:[
+  {k:"anexo",l:"Material de apoio (opcional)",ty:"file",accept:"application/pdf,.pdf,image/png,image/jpeg,image/webp",ok:/\.(pdf|png|jpe?g|webp)$/i,bad:"Escolha um PDF ou uma imagem.",h:"Se quiser, escolha um PDF ou imagem com ideias ou referências e anexe na conversa depois de enviar."},
+  {q:17,k:"revisou",l:"Você revisou suas respostas?",ty:"radio",req:1,o:["Sim, revisei todas as respostas","Preciso de orientação em algumas perguntas"]}]}
+]};
+</script>
+<script src="../briefing/assets/form.js"></script>
+</body>
+</html>
